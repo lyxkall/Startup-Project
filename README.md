@@ -10,9 +10,9 @@ Butuh Node.js 22.13 atau lebih baru.
 
 Buka http://localhost:3000
 
-1. Dashboard langsung terbuka. Simpan **link edit** (rahasia) lewat tombol di kanan atas.
+1. Dashboard langsung terbuka. Pengaturan terikat ke browser yang dipakai.
 2. Isi username TikTok di bar atas, klik **Hubungkan** (akun harus sedang LIVE).
-3. Pilih tab widget, klik **Salin link overlay**.
+3. Pilih menu overlay di kiri, salin link overlay-nya.
 4. Di OBS / LIVE Studio: tambah sumber **Browser/Link**, tempel linknya.
 5. Tekan tombol **Tes** untuk memastikan overlay muncul.
 
@@ -39,6 +39,37 @@ Paling mudah dengan Caddy (WebSocket otomatis didukung):
 
 Jalankan server dengan `TRUST_PROXY=1 HOST=127.0.0.1`.
 Backup folder `data/` secara berkala.
+
+## Struktur folder
+
+    server.js            pintu masuk server
+    server/              API (routes), upload (files), WebSocket (live), kunci akses (auth)
+    lib/                 koneksi TikTok, database, aturan pengaturan (config.js)
+    public/
+      index.html         halaman dashboard
+      overlay.html       halaman overlay untuk OBS
+      dashboard/         kode dashboard
+        components/      potongan yang dipakai ulang (menu, akun, bahasa, suara, upload, preview)
+        pages/           isi tiap menu (home, alerts, goals, widgets, chat/)
+      widgets/           kode overlay: chat, alert, goal, top, viewers
+      shared/            dipakai dashboard dan overlay
+      i18n/              teks Indonesia (id.js) dan Inggris (en.js)
+      styles/            CSS: dashboard/, chat/ (per kelompok tema), overlay, themes
+      assets/            ikon
+    test/                tes otomatis
+
+### Mau ubah apa, buka file mana
+| Yang diubah | File |
+|---|---|
+| Teks / terjemahan | public/i18n/id.js, en.js |
+| Daftar menu kiri | public/dashboard/constants.js |
+| Halaman dashboard awal | public/dashboard/pages/home.js |
+| Setting alert | public/dashboard/pages/alerts.js |
+| Setting target | public/dashboard/pages/goals.js |
+| Halaman Live Chat | public/dashboard/pages/chat/ |
+| Tema chat | public/styles/chat/ dan public/shared/chatview.js |
+| Tampilan alert di OBS | public/widgets/alert.js dan public/styles/overlay.css |
+| Nilai bawaan pengaturan | lib/config.js |
 
 ## Tes
     npm test

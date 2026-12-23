@@ -1,0 +1,6 @@
+.t-minimal{--panel:#181B21;--text:#E8E6E1;--accent:#F2A65A;--radius:10px;--border:1px solid #2A2F38;--font:system-ui,"Segoe UI",Roboto,sans-serif;--glow:none}
+.t-neon{--panel:#0B1020;--text:#EAF6FF;--accent:#3CE0D0;--radius:6px;--border:2px solid var(--accent);--font:"Trebuchet MS",system-ui,sans-serif;--glow:0 0 12px -2px var(--accent)}
+.t-pastel{--panel:#FFF6EF;--text:#4A3F45;--accent:#D9728A;--radius:22px;--border:2px solid #F3D3CF;--font:"Nunito","Segoe UI",system-ui,sans-serif;--glow:none}
+.t-retro{--panel:#2B2118;--text:#F6E7C1;--accent:#E07A3F;--radius:0px;--border:3px double var(--accent);--font:"Courier New",ui-monospace,monospace;--glow:4px 4px 0 #0007}
+.t-gaming{--panel:#14161A;--text:#F4F5F7;--accent:#B7E34B;--radius:3px;--border:0 solid transparent;--font:"Arial Narrow","Roboto Condensed",system-ui,sans-serif;--glow:inset 4px 0 0 var(--accent)}
+.t-elegan{--panel:#121A1C;--text:#EFE9DC;--accent:#C7A96B;--radius:2px;--border:1px solid var(--accent);--font:Georgia,"Times New Roman",serif;--glow:none}

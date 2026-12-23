@@ -1,0 +1,7 @@
+#menu{display:flex;flex-direction:column;gap:2px;padding:8px 12px 24px}
+#menu .group{font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:#8A8590;margin:14px 12px 6px}
+#menu button{display:flex;gap:12px;align-items:center;background:none;border-color:transparent;color:#B9B5BE;text-align:left;padding:9px 12px}
+#menu button:hover{background:#201D24}
+#menu button[aria-current=page]{background:#2B1D17;color:#FA8231}
+@media(max-width:800px){body{grid-template-columns:minmax(0,1fr);align-content:start}.sidebar{position:static;height:auto;max-height:none}
+#menu{flex-direction:row;flex-wrap:wrap;padding:8px 12px}#menu .group{display:none}.cols{grid-template-columns:minmax(0,1fr)}header,main{padding-left:14px;padding-right:14px}}

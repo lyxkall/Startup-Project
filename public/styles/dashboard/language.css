@@ -1,0 +1,5 @@
+.lang{display:flex;align-items:center;gap:2px;background:#1C1A1F;border:1px solid #39353F;border-radius:999px;padding:3px 3px 3px 10px;color:#9C97A3}
+.lang .icon{margin-right:6px}
+.lang button{background:none;border:0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#9C97A3}
+.lang button:hover{color:#ECE9E6}
+.lang button[aria-pressed=true]{background:#FA8231;color:#1B1208}

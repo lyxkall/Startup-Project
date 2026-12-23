@@ -15,9 +15,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 test('config rejects unsafe values', () => {
   const c = sanitize({ theme: 'x', fontSize: 999, colors: { accent: 'red;}' }, alerts: { gift: { image: 'javascript:alert(1)', sound: '/uploads/../app.db' } } });
-  assert.equal(c.styles.chat.theme, 'minimal');
-  assert.equal(c.styles.chat.fontSize, 48);
-  assert.equal(c.styles.chat.accent, '');
+  assert.equal(c.styles.top.theme, 'minimal');
+  assert.equal(c.styles.top.fontSize, 48);
+  assert.equal(c.styles.top.accent, '');
   assert.equal(c.alerts.gift.image, '/assets/gift.svg');
   assert.equal(c.alerts.gift.sound, 'chime');
   assert.equal(cleanUsername('https://www.tiktok.com/@Some.User/live'), 'some.user');
@@ -45,7 +45,7 @@ test('end to end with a fake TikTok connection', async () => {
     const r = await fetch(base + path, { method, headers: { 'x-edit-key': key ?? '', ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body) });
     return { status: r.status, body: await r.json() };
   };
-  for (const path of ['/', '/app.js', '/assets/gift.svg']) {
+  for (const path of ['/', '/dashboard/main.js', '/widgets/main.js', '/widgets/chat.js', '/dashboard/pages/chat/index.js', '/shared/common.js', '/i18n/index.js', '/styles/themes.css', '/assets/gift.svg']) {
     const r = await fetch(base + path);
     assert.equal(r.status, 200, path);
     assert.equal(r.headers.get('x-content-type-options'), 'nosniff');
@@ -139,7 +139,7 @@ test('custom like targets fire once when crossed', () => {
 
 test('settings from earlier betas carry over to every overlay', () => {
   const c = sanitize({ theme: 'neon', fontSize: 22, colors: { accent: '#112233' }, alerts: { volume: 50, gift: { text: 'hai', textColor: '#445566' } } });
-  assert.equal(c.styles.chat.theme, 'neon');
+  assert.equal(c.styles.top.theme, 'neon');
   assert.equal(c.styles.follow.accent, '#112233');
   assert.equal(c.styles.gift.text, '#445566');
   assert.equal(c.alerts.gift.text, 'hai');
@@ -153,4 +153,16 @@ test('each overlay keeps its own look', () => {
   const saved = sanitize(c);
   assert.equal(saved.styles.goalLike.theme, 'retro');
   assert.equal(saved.styles.goalGift.theme, 'minimal');
+});
+
+test('chat audience data and per-theme settings', () => {
+  const m = normalize('chat', { content: 'hi', user: { id: '1', fansClub: { data: { level: 7 } }, payGrade: { level: 12 } },
+    userIdentity: { isFollowerOfAnchor: true, isMutualFollowingWithAnchor: true } });
+  assert.deepEqual([m.follower, m.friend, m.teamLevel, m.gifterLevel], [true, true, 7, 12]);
+  const c = sanitize({ chatStyles: { neko: { fontSize: 22, text: '#123456' }, neon: { text: 'red;x' } } });
+  assert.equal(c.chatStyles.neko.fontSize, 22);
+  assert.equal(c.chatStyles.neko.text, '#123456');
+  assert.equal(c.chatStyles.neon.text, '');
+  assert.equal(c.chat.audience.all, true);
+  assert.deepEqual(sanitize(c), c);
 });
