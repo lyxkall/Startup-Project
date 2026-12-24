@@ -3,9 +3,9 @@ export default {
   allowed: 'Penonton yang diizinkan', aud_all: 'Semua orang', aud_follower: 'Follower', aud_friend: 'Teman', aud_subscriber: 'Subscriber', aud_moderator: 'Moderator', aud_team: 'Level tim', aud_topGifter: 'Top gifter', audHint: 'Boleh pilih lebih dari satu. Top gifter = 3 teratas sesi ini.',
   teamLevel: 'Level tim minimal', gifterLevel: 'Level gifter minimal (0 = tanpa batas)', group_default: 'Tema Default', group_cute: 'Tema Imut', group_cool: 'Tema Keren', group_anime: 'Tema Anime', customize: 'Customize', close: 'Tutup', resetTheme: 'Kembalikan bawaan tema', nameColor: 'Warna nama', bubbleColor: 'Warna gelembung', testHint: 'Tes mengirim pesan ke overlay chat yang sedang terbuka.',
   about: 'Stream Project membantu streamer TikTok LIVE menampilkan live chat, alert, target, top gifter, dan jumlah penonton di OBS atau TikTok LIVE Studio. Cukup isi username TikTok, atur tampilan tiap overlay, lalu salin linknya. Tanpa daftar akun.',
-  search: 'Cari fitur…', noResult: 'Fitur tidak ditemukan', welcome: 'Selamat datang', dashboard: 'Dashboard', groupAlert: 'Alert', groupGoal: 'Target', groupOverlay: 'Overlay',
+  search: 'Cari fitur…', noResult: 'Fitur tidak ditemukan', welcome: 'Selamat datang', dashboard: 'Dashboard', groupAlert: 'Alert', groupOverlay: 'Overlay',
   follow: 'Follow', share: 'Share', like: 'Suka', likeTarget: 'Target suka khusus', gift: 'Gift', bigGift: 'Gift besar',
-  goalLike: 'Target suka', goalFollow: 'Target follow', goalGift: 'Target koin', chat: 'Live chat', top: 'Top gifter', viewers: 'Penonton',
+  chat: 'Live chat', top: 'Top gifter', viewers: 'Penonton',
   username: 'Username TikTok', connect: 'Hubungkan', disconnect: 'Putuskan', edit: 'Ubah username', cancel: 'Batal', checking: 'Memeriksa…',
   idle: 'Belum terhubung', connecting: 'Menghubungkan…', connected: 'Terhubung', reconnecting: 'Menyambung ulang…', offline: 'Tidak sedang LIVE (dicoba lagi otomatis)',
   error: 'Gagal terhubung (dicoba lagi otomatis)', ratelimit: 'Kuota koneksi habis, coba lagi nanti', full: 'Server penuh',
@@ -26,4 +26,5 @@ export default {
   milestoneHint: 'Alert muncul sekali saat total suka sejak terhubung mencapai nilai ini.', likeValue: 'Jumlah suka', milestoneText: 'Teks (kosong = bawaan)', milestoneImage: 'Gambar', followAlert: 'Ikut gambar alert', addMilestone: 'Tambah target', del: 'Hapus',
   preview: 'Pratinjau', previewHint: 'Pratinjau memakai data contoh.', copy: 'Salin link overlay', copied: 'Disalin', test: 'Tes', saved: 'Tersimpan', adjusted: 'Sebagian nilai tidak valid dan dikembalikan', failed: 'Gagal. Coba lagi.',
   noProfile: 'Foto profil tidak bisa diambil', user_not_found: 'Username tidak ditemukan', bad_username: 'Username tidak valid', bad_type: 'Jenis file tidak didukung', too_many: 'Maksimal 20 file', rate_limit: 'Terlalu banyak percobaan, coba lagi nanti', too_big: 'File lebih dari 3 MB',
+  goals: 'Goals', goalsDesc: 'Overlay goals untuk TikTok LIVE dengan pilihan tema yang menarik.', copyShort: 'Salin', goalTitle: 'Judul Goal', goalTarget: 'Target Goal', whenReached: 'Ketika Target Telah Tercapai', reachIncrease: 'Increase Goal', reachKeep: 'Biarkan penuh', reachHide: 'Sembunyikan', bgColor: 'Background', customColors: 'Warna sendiri', fontSizeShort: 'Ukuran Font', advanced: 'Lanjutan', saveButton: 'Simpan',
 };

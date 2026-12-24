@@ -3,9 +3,9 @@ export default {
   allowed: 'Allowed viewers', aud_all: 'Everyone', aud_follower: 'Followers', aud_friend: 'Friends', aud_subscriber: 'Subscribers', aud_moderator: 'Moderators', aud_team: 'Team level', aud_topGifter: 'Top gifters', audHint: 'You can pick more than one. Top gifters = top 3 of this session.',
   teamLevel: 'Minimum team level', gifterLevel: 'Minimum gifter level (0 = no limit)', group_default: 'Default themes', group_cute: 'Cute themes', group_cool: 'Cool themes', group_anime: 'Anime themes', customize: 'Customize', close: 'Close', resetTheme: 'Restore theme defaults', nameColor: 'Name color', bubbleColor: 'Bubble color', testHint: 'Test sends a message to open chat overlays.',
   about: 'Stream Project helps TikTok LIVE streamers show live chat, alerts, goals, top gifters and viewer counts in OBS or TikTok LIVE Studio. Enter your TikTok username, style each overlay, then copy its link. No account needed.',
-  search: 'Search features…', noResult: 'No matching feature', welcome: 'Welcome', dashboard: 'Dashboard', groupAlert: 'Alerts', groupGoal: 'Goals', groupOverlay: 'Overlays',
+  search: 'Search features…', noResult: 'No matching feature', welcome: 'Welcome', dashboard: 'Dashboard', groupAlert: 'Alerts', groupOverlay: 'Overlays',
   follow: 'Follow', share: 'Share', like: 'Likes', likeTarget: 'Custom like targets', gift: 'Gift', bigGift: 'Big gift',
-  goalLike: 'Like goal', goalFollow: 'Follow goal', goalGift: 'Coin goal', chat: 'Live chat', top: 'Top gifters', viewers: 'Viewers',
+  chat: 'Live chat', top: 'Top gifters', viewers: 'Viewers',
   username: 'TikTok username', connect: 'Connect', disconnect: 'Disconnect', edit: 'Change username', cancel: 'Cancel', checking: 'Checking…',
   idle: 'Not connected', connecting: 'Connecting…', connected: 'Connected', reconnecting: 'Reconnecting…', offline: 'Not LIVE right now (retrying)',
   error: 'Connection failed (retrying)', ratelimit: 'Connection quota reached, try later', full: 'Server is full',
@@ -26,4 +26,5 @@ export default {
   milestoneHint: 'The alert shows once when likes since connecting reach this value.', likeValue: 'Likes', milestoneText: 'Text (empty = default)', milestoneImage: 'Image', followAlert: 'Use alert image', addMilestone: 'Add target', del: 'Delete',
   preview: 'Preview', previewHint: 'The preview uses sample data.', copy: 'Copy overlay link', copied: 'Copied', test: 'Test', saved: 'Saved', adjusted: 'Some values were invalid and were reverted', failed: 'Failed. Try again.',
   noProfile: 'Could not load the profile photo', user_not_found: 'Username not found', bad_username: 'Invalid username', bad_type: 'Unsupported file type', too_many: 'Maximum 20 files', rate_limit: 'Too many attempts, try later', too_big: 'File is over 3 MB',
+  goals: 'Goals', goalsDesc: 'Goal overlays for TikTok LIVE with a choice of themes.', copyShort: 'Copy', goalTitle: 'Goal title', goalTarget: 'Goal target', whenReached: 'When the target is reached', reachIncrease: 'Increase Goal', reachKeep: 'Stay full', reachHide: 'Hide', bgColor: 'Background', customColors: 'Custom colors', fontSizeShort: 'Font size', advanced: 'Advanced', saveButton: 'Save',
 };

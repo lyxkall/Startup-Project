@@ -26,7 +26,7 @@ export function createLive(app, { store, hub }) {
       send(p, { ...ev, topRank: p.session.rank(ev.user.id), follower: ev.follower || p.session.followers.has(ev.user.id) });
     }
     for (const alert of alerts) send(p, { type: 'alert', alert });
-    if (ev.type !== 'chat' && ev.type !== 'share') p.dirty = true;
+    if (ev.type !== 'chat') p.dirty = true;
   }
 
   // Likes arrive very often; push counters at most twice a second.

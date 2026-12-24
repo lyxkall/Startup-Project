@@ -14,5 +14,8 @@ export const setPage = (v) => { page = v; };
 export const setStatus = (v) => { status = v; };
 export const setTts = (v) => { tts = v; };
 
+export let data = { totals: {}, viewers: 0 };
+export const setData = (v) => { data = v; };
+
 // Filled in by router.js and pages/home.js, so components can redraw without importing them.
 export const view = { draw() {}, drawTop() {}, reset() {}, async refreshReport() {} };

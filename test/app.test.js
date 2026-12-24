@@ -83,13 +83,14 @@ test('end to end with a fake TikTok connection', async () => {
   c.emit('share', { user });
   c.emit('like', { user, count: 150 });
   c.emit('gift', { user, gift: { type: 2, diamondCount: 1000, name: 'Galaxy' }, repeatCount: 1 });
+  c.emit('subNotify', { user });
   c.emit('roomUser', { total: '42' });
   await wait(700);
 
   assert.equal(got.filter((m) => m.type === 'chat').length, 1);
   assert.deepEqual(got.filter((m) => m.type === 'alert').map((m) => m.alert.type), ['follow', 'share', 'like', 'bigGift']);
   const last = got.filter((m) => m.type === 'state').at(-1);
-  assert.deepEqual(last.totals, { like: 150, follow: 1, gift: 1000 });
+  assert.deepEqual(last.totals, { like: 150, follow: 1, share: 1, subscribe: 1, gift: 1000 });
   assert.equal(last.viewers, 42);
   assert.equal(last.top[0].user.name, 'Budi');
 
@@ -149,10 +150,10 @@ test('settings from earlier betas carry over to every overlay', () => {
 
 test('each overlay keeps its own look', () => {
   const c = sanitize(sanitize({}));
-  c.styles.goalLike.theme = 'retro';
+  c.styles.follow.theme = 'retro';
   const saved = sanitize(c);
-  assert.equal(saved.styles.goalLike.theme, 'retro');
-  assert.equal(saved.styles.goalGift.theme, 'minimal');
+  assert.equal(saved.styles.follow.theme, 'retro');
+  assert.equal(saved.styles.gift.theme, 'minimal');
 });
 
 test('chat audience data and per-theme settings', () => {
@@ -164,5 +165,16 @@ test('chat audience data and per-theme settings', () => {
   assert.equal(c.chatStyles.neko.text, '#123456');
   assert.equal(c.chatStyles.neon.text, '');
   assert.equal(c.chat.audience.all, true);
+  assert.deepEqual(sanitize(c), c);
+});
+
+test('goals: defaults, older settings carry over, unsafe values are dropped', () => {
+  const c = sanitize({ goals: { like: { title: 'Ayo', target: 900, barHeight: 14, showPercent: false } } });
+  assert.deepEqual([c.goals.like.title, c.goals.like.target, c.goals.like.barHeight, c.goals.like.showPercent], ['Ayo', 900, 40, true]);
+  assert.equal(c.goals.subscribe.titleColor, '#6b21a8');
+  const bad = sanitize({ goals: { share: { bg: 'red;x', font: 'x', whenReached: 'boom' } } });
+  assert.deepEqual([bad.goals.share.bg, bad.goals.share.font, bad.goals.share.whenReached], ['#ffffff', 'passion', 'increase']);
+  c.goals.viewers.font = 'orbitron';
+  c.goals.viewers.barHeight = 20;
   assert.deepEqual(sanitize(c), c);
 });

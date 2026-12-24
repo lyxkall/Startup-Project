@@ -16,6 +16,7 @@ function applyConfig() {
     applyChat();
     return;
   }
+  if (widget === 'goal') return render();
   const style = config.styles[styleKey];
   if (widget !== 'alert') {
     root.className = `${widget} ${style.side}`;

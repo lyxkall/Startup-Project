@@ -16,7 +16,7 @@ Buka http://localhost:3000
 4. Di OBS / LIVE Studio: tambah sumber **Browser/Link**, tempel linknya.
 5. Tekan tombol **Tes** untuk memastikan overlay muncul.
 
-Ukuran sumber yang disarankan: chat 420x600, alert 600x400, target 500x100, top gifter 400x350, penonton 300x80.
+Ukuran sumber yang disarankan: chat 420x600, alert 600x400, goals 600x160, top gifter 400x350, penonton 300x80.
 
 ## Pengaturan (environment variable)
 | Nama | Fungsi |
@@ -50,7 +50,7 @@ Backup folder `data/` secara berkala.
       overlay.html       halaman overlay untuk OBS
       dashboard/         kode dashboard
         components/      potongan yang dipakai ulang (menu, akun, bahasa, suara, upload, preview)
-        pages/           isi tiap menu (home, alerts, goals, widgets, chat/)
+        pages/           isi tiap menu (home, alerts, widgets, goals/, chat/)
       widgets/           kode overlay: chat, alert, goal, top, viewers
       shared/            dipakai dashboard dan overlay
       i18n/              teks Indonesia (id.js) dan Inggris (en.js)
@@ -65,7 +65,8 @@ Backup folder `data/` secara berkala.
 | Daftar menu kiri | public/dashboard/constants.js |
 | Halaman dashboard awal | public/dashboard/pages/home.js |
 | Setting alert | public/dashboard/pages/alerts.js |
-| Setting target | public/dashboard/pages/goals.js |
+| Halaman Goals | public/dashboard/pages/goals/ |
+| Tampilan bar goal, warna & tema bawaan | public/shared/goalview.js, goaldata.js, public/styles/goal.css |
 | Halaman Live Chat | public/dashboard/pages/chat/ |
 | Tema chat | public/styles/chat/ dan public/shared/chatview.js |
 | Tampilan alert di OBS | public/widgets/alert.js dan public/styles/overlay.css |

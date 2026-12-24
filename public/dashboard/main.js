@@ -3,8 +3,9 @@ import { connect } from '/shared/common.js';
 import { I18N } from '/i18n/index.js';
 import { api, save } from './api.js';
 import { liveBadge, statusEl } from './components/account.js';
+import { updateGoals } from './pages/goals/index.js';
 import './router.js';
-import { config, key, lang, project, setConfig, setFiles, setKey, setLangValue, setProject, setStatus, tts, view } from './state.js';
+import { config, key, lang, project, setConfig, setData, setFiles, setKey, setLangValue, setProject, setStatus, tts, view } from './state.js';
 import { store } from './store.js';
 import { t, toast } from './ui.js';
 
@@ -19,6 +20,9 @@ async function load() {
       setStatus(m.state);
       document.getElementById('status')?.replaceWith(statusEl());
       document.getElementById('live')?.replaceWith(liveBadge());
+    } else if (m.type === 'state') {
+      setData(m);
+      updateGoals();
     } else if (m.type === 'chat' && tts && !speechSynthesis.pending) {
       const u = new SpeechSynthesisUtterance(`${m.user.name}: ${m.text}`);
       u.lang = lang === 'id' ? 'id-ID' : 'en-US';

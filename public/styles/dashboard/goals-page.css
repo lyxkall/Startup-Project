@@ -1,0 +1,22 @@
+.goals-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:16px}
+.goals-grid .card{padding:24px;margin:0;min-width:0}
+.goals-grid h2{font-size:20px;padding-bottom:18px;border-bottom:1px solid #2D2A33;margin-bottom:16px}
+.checker{display:flex;align-items:center;justify-content:center;min-height:156px;padding:8px;background:repeating-conic-gradient(#cbcbcb 0 25%,#fff 0 50%) 0 0/52px 52px}
+.goal-link{display:flex;gap:8px;align-items:center;margin-top:16px}
+.goal-link input{flex:1;min-width:0}
+.goal-link button{display:flex;gap:8px;align-items:center;background:#FAF9F8;border-color:#FAF9F8;color:#1B1920;font-weight:600}
+.goal-link button:hover{border-color:#FA8231}
+@media(max-width:560px){.goal-link{flex-wrap:wrap}.goal-link input{flex-basis:100%;order:-1}}
+
+.goal-modal{width:min(720px,94vw);padding:24px}
+.goal-modal[open]{display:flex;flex-direction:column;gap:14px}
+.goal-modal .row-between h2{font-size:18px;margin:0}
+.goal-scroll{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:16px;padding-right:4px}
+.goal-scroll>.checker{flex-shrink:0;min-height:140px}
+.goal-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.goal-cols>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+.goal-modal input[type=color]{width:100%;height:36px}
+.goal-modal button.danger{display:flex;justify-content:center;gap:10px;background:#BE2A2A;border-color:#BE2A2A;color:#fff;font-weight:650;padding:10px}
+.goal-modal button.save{background:#FAF9F8;border-color:#FAF9F8;color:#1B1920;font-weight:650;padding:10px}
+.goal-modal summary{cursor:pointer;color:#B9B5BE;margin-bottom:12px}
+@media(max-width:600px){.goal-cols{grid-template-columns:minmax(0,1fr)}}

@@ -1,16 +1,16 @@
 // What every overlay widget shares: page address, settings and live data.
+import { GOAL_TYPES } from '/shared/goaldata.js';
 import { TEXT } from './text.js';
 
 export const [, , id, widget] = location.pathname.split('/');
 export const params = new URLSearchParams(location.search);
 export const preview = params.has('preview');
 export const root = document.getElementById('root');
-export const GOALS = { like: 'goalLike', follow: 'goalFollow', gift: 'goalGift' };
-export const goalType = GOALS[params.get('type')] ? params.get('type') : 'like';
-export const styleKey = widget === 'goal' ? GOALS[goalType] : widget === 'alert' ? params.get('type') : widget;
+export const goalType = GOAL_TYPES.includes(params.get('type')) ? params.get('type') : 'like';
+export const styleKey = widget === 'alert' ? params.get('type') : widget;
 
 export let config;
-export let data = { totals: { like: 0, follow: 0, gift: 0 }, viewers: 0, top: [] };
+export let data = { totals: {}, viewers: 0, top: [] };
 export let seenState = false;
 export const setConfig = (v) => { config = v; };
 export const setData = (v) => { data = v; };

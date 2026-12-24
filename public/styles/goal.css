@@ -1,0 +1,10 @@
+@font-face{font-family:"Passion One";src:url(/fonts/passion-one/files/passion-one-latin-700-normal.woff2);font-weight:700}
+.gl{width:var(--gl-width);max-width:100%;padding:18px 24px 20px;background:color-mix(in srgb,var(--gl-bg) var(--gl-opacity),transparent);border-radius:var(--gl-radius);font-family:var(--gl-font);font-size:var(--gl-size);font-weight:700;line-height:1.2;text-align:left}
+.gl[hidden]{display:none}
+.gl-row{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:12px}
+.gl-title{color:var(--gl-title);overflow-wrap:anywhere}
+.gl-value{color:var(--gl-value);margin-left:auto}
+.gl-track{position:relative;height:var(--gl-height);background:var(--gl-track);border-radius:999px;overflow:hidden}
+.gl-fill{height:100%;background:var(--gl-bar);border-radius:999px;transition:width .5s ease-out}
+.gl-percent{position:absolute;top:50%;transform:translateY(-50%);padding:0 8px;color:var(--gl-title);font-size:min(var(--gl-size),calc(var(--gl-height) * .8));white-space:nowrap;transition:left .5s ease-out}
+.gl-percent.inside{transform:translate(-100%,-50%);color:#fff;text-shadow:0 1px 2px #0007}
